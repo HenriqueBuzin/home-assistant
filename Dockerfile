@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 
-FROM node:24.18.1-bookworm-slim AS verify
+FROM node:24.22.3-bookworm-slim AS verify
 
 WORKDIR /workspace
 
@@ -12,7 +12,7 @@ COPY . ./
 RUN npm run test:e2e:list
 
 
-FROM ghcr.io/home-assistant/home-assistant:2026.7.4 AS runtime
+FROM ghcr.io/home-assistant/home-assistant:2026.11.3 AS runtime
 
 RUN apk upgrade --no-cache
 
