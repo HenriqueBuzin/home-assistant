@@ -49,8 +49,8 @@ pipeline {
                     sh """
                         set -eu
                         project='${project}'
-                        project_dir="/root/projects/\${project}"
-                        env_dir='/root/projects/envs/home-assistant/${site}/${environment}'
+                        project_dir="/srv/vps/projects/\${project}"
+                        env_dir='/srv/vps/projects/envs/home-assistant/${site}/${environment}'
                         env_file="\${env_dir}/${envName}"
                         secrets_dir="\${env_dir}/secrets"
 
@@ -65,7 +65,7 @@ pipeline {
                         export COMPOSE_PROJECT_NAME="\$project"
 
                         config_root="\$(sed -n 's/^HA_CONFIG_ROOT=//p' .env | tail -n 1 | tr -d '\r')"
-                        expected_config_root="/root/projects/volumes/\${project}/config"
+                        expected_config_root="/srv/vps/projects/volumes/\${project}/config"
                         [ "\$config_root" = "\$expected_config_root" ] || {
                           echo "HA_CONFIG_ROOT deve ser \$expected_config_root"
                           exit 1
@@ -73,7 +73,7 @@ pipeline {
 
                         docker run --rm \
                           --entrypoint mkdir \
-                          -v /root/projects/volumes:/volumes \
+                          -v /srv/vps/projects/volumes:/volumes \
                           home-assistant/infra:verify \
                           -p "/volumes/\${project}/config" "/volumes/\${project}/restore"
 
@@ -96,7 +96,7 @@ pipeline {
 
                     sh """
                         set -eu
-                        cd '/root/projects/${project}'
+                        cd '/srv/vps/projects/${project}'
                         export COMPOSE_PROJECT_NAME='${project}'
                         docker compose --env-file .env -f '${composeFile}' build --pull backend
                     """
@@ -117,7 +117,7 @@ pipeline {
 
                     sh """
                         set -eu
-                        cd '/root/projects/${project}'
+                        cd '/srv/vps/projects/${project}'
                         export COMPOSE_PROJECT_NAME='${project}'
                         docker network inspect proxy-network >/dev/null 2>&1 || docker network create proxy-network
                         docker compose --env-file .env -f '${composeFile}' down --timeout 30 || true
