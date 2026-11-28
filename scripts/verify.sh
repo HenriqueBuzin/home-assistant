@@ -24,9 +24,9 @@ grep -Eq 'home-assistant-\$\{HA_SITE\}-dev' docker-compose.yml
 grep -Eq 'home-assistant-\$\{HA_SITE\}' docker-compose-prod.yml
 grep -Eq '"8123"' docker-compose.yml
 grep -Eq '"8123"' docker-compose-prod.yml
-grep -Eq '/srv/vps/projects/volumes/home-assistant/\$\{HA_SITE\}/dev/restore' docker-compose.yml
-grep -Eq '/srv/vps/projects/volumes/home-assistant/\$\{HA_SITE\}/prod/restore' docker-compose-prod.yml
+grep -Eq '/srv/vps/volumes/projects/home-assistant/\$\{HA_SITE\}/dev/restore' docker-compose.yml
+grep -Eq '/srv/vps/volumes/projects/home-assistant/\$\{HA_SITE\}/prod/restore' docker-compose-prod.yml
 
-grep -Fq "env_dir='/srv/vps/projects/envs/home-assistant/\${site}/\${environment}'" Jenkinsfile
+grep -Fq "env_dir='/srv/vps/envs/projects/home-assistant/\${site}/\${environment}'" Jenkinsfile
 grep -Fq 'def envName = isDev ? "${project}.env" : "${project}-prod.env"' Jenkinsfile
 grep -Fq 'test -d "\$secrets_dir"' Jenkinsfile
