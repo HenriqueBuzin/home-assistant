@@ -49,7 +49,7 @@ pipeline {
                     sh """
                         set -eu
                         project='${project}'
-                        project_dir="/srv/vps/projects/\${project}"
+                        project_dir="/srv/vps/projects/home-assistant/${site}/${environment}"
                         env_dir='/srv/vps/projects/envs/home-assistant/${site}/${environment}'
                         env_file="\${env_dir}/${envName}"
                         secrets_dir="\${env_dir}/secrets"
@@ -65,7 +65,7 @@ pipeline {
                         export COMPOSE_PROJECT_NAME="\$project"
 
                         config_root="\$(sed -n 's/^HA_CONFIG_ROOT=//p' .env | tail -n 1 | tr -d '\r')"
-                        expected_config_root="/srv/vps/projects/volumes/\${project}/config"
+                        expected_config_root="/srv/vps/projects/volumes/home-assistant/${site}/${environment}/config"
                         [ "\$config_root" = "\$expected_config_root" ] || {
                           echo "HA_CONFIG_ROOT deve ser \$expected_config_root"
                           exit 1
@@ -75,7 +75,7 @@ pipeline {
                           --entrypoint mkdir \
                           -v /srv/vps/projects/volumes:/volumes \
                           home-assistant/infra:verify \
-                          -p "/volumes/\${project}/config" "/volumes/\${project}/restore"
+                          -p "/volumes/home-assistant/${site}/${environment}/config" "/volumes/home-assistant/${site}/${environment}/restore"
 
                         docker compose --env-file .env -f '${composeFile}' config --quiet
                     """
@@ -93,10 +93,11 @@ pipeline {
                     def site = env.BRANCH_NAME.replaceFirst(/-dev$/, '')
                     def project = "home-assistant-${site}${isDev ? '-dev' : ''}"
                     def composeFile = isDev ? 'docker-compose.yml' : 'docker-compose-prod.yml'
+                    def environment = isDev ? 'dev' : 'prod'
 
                     sh """
                         set -eu
-                        cd '/srv/vps/projects/${project}'
+                        cd '/srv/vps/projects/home-assistant/${site}/${environment}'
                         export COMPOSE_PROJECT_NAME='${project}'
                         docker compose --env-file .env -f '${composeFile}' build --pull backend
                     """
@@ -114,10 +115,11 @@ pipeline {
                     def site = env.BRANCH_NAME.replaceFirst(/-dev$/, '')
                     def project = "home-assistant-${site}${isDev ? '-dev' : ''}"
                     def composeFile = isDev ? 'docker-compose.yml' : 'docker-compose-prod.yml'
+                    def environment = isDev ? 'dev' : 'prod'
 
                     sh """
                         set -eu
-                        cd '/srv/vps/projects/${project}'
+                        cd '/srv/vps/projects/home-assistant/${site}/${environment}'
                         export COMPOSE_PROJECT_NAME='${project}'
                         docker network inspect proxy-network >/dev/null 2>&1 || docker network create proxy-network
                         docker compose --env-file .env -f '${composeFile}' down --timeout 30 || true

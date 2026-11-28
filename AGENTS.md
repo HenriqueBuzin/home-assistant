@@ -136,10 +136,10 @@ Variáveis:
 
 - `HA_SITE`, obrigatória, aceita `cxs` ou `fln`;
 - `HA_URL`, obrigatória, contém a URL pública completa do ambiente;
-- `HA_CONFIG_ROOT`, obrigatória, aponta exatamente para `/srv/vps/projects/volumes/<projeto>/config`;
+- `HA_CONFIG_ROOT`, obrigatória, aponta exatamente para `/srv/vps/projects/volumes/home-assistant/<site>/<prod|dev>/config`;
 - `IMAGE_TAG`, opcional, identifica a imagem e usa valor local previsível quando ausente.
 
-Na VPS, cada ambiente fica em `/srv/vps/projects/envs/home-assistant/<site>/<dev|prod>/`. O diretório contém seu `.env` e uma pasta `secrets/` exclusiva, com permissões `0600` e `0700`, respectivamente. Produção usa `home-assistant-<site>-prod.env`; desenvolvimento usa `home-assistant-<site>-dev.env`. Jenkins cria um link simbólico `.env` no diretório `/srv/vps/projects/<projeto>` e valida a existência do `secrets/` correspondente. Não copiar o conteúdo do arquivo externo nem segredos para o Git.
+Na VPS, cada ambiente fica em `/srv/vps/projects/envs/home-assistant/<site>/<dev|prod>/`. O diretório contém seu `.env` e uma pasta `secrets/` exclusiva, com permissões `0600` e `0700`, respectivamente. Produção usa `home-assistant-<site>-prod.env`; desenvolvimento usa `home-assistant-<site>-dev.env`. Jenkins cria um link simbólico `.env` no diretório `/srv/vps/projects/home-assistant/<site>/<prod|dev>` e valida a existência do `secrets/` correspondente. Não copiar o conteúdo do arquivo externo nem segredos para o Git.
 
 ## Jenkins
 
