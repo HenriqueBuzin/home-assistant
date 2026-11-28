@@ -28,7 +28,7 @@ services:
         source: ${HA_CONFIG_ROOT:?Defina HA_CONFIG_ROOT}
         target: /config
       - type: bind
-        source: /srv/vps/projects/volumes/home-assistant/${HA_SITE}/dev/restore
+        source: /srv/vps/volumes/projects/home-assistant/${HA_SITE}/dev/restore
         target: /restore
         read_only: true
         bind:

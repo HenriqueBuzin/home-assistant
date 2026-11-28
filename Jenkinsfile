@@ -50,7 +50,7 @@ pipeline {
                         set -eu
                         project='${project}'
                         project_dir="/srv/vps/projects/home-assistant/${site}/${environment}"
-                        env_dir='/srv/vps/projects/envs/home-assistant/${site}/${environment}'
+                        env_dir='/srv/vps/envs/projects/home-assistant/${site}/${environment}'
                         env_file="\${env_dir}/${envName}"
                         secrets_dir="\${env_dir}/secrets"
 
@@ -65,7 +65,7 @@ pipeline {
                         export COMPOSE_PROJECT_NAME="\$project"
 
                         config_root="\$(sed -n 's/^HA_CONFIG_ROOT=//p' .env | tail -n 1 | tr -d '\r')"
-                        expected_config_root="/srv/vps/projects/volumes/home-assistant/${site}/${environment}/config"
+                        expected_config_root="/srv/vps/volumes/projects/home-assistant/${site}/${environment}/config"
                         [ "\$config_root" = "\$expected_config_root" ] || {
                           echo "HA_CONFIG_ROOT deve ser \$expected_config_root"
                           exit 1
@@ -73,7 +73,7 @@ pipeline {
 
                         docker run --rm \
                           --entrypoint mkdir \
-                          -v /srv/vps/projects/volumes:/volumes \
+                          -v /srv/vps/volumes/projects:/volumes \
                           home-assistant/infra:verify \
                           -p "/volumes/home-assistant/${site}/${environment}/config" "/volumes/home-assistant/${site}/${environment}/restore"
 
