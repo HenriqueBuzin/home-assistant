@@ -47,16 +47,16 @@ O Jenkins cria um link simbólico chamado `.env` no diretório de cada projeto e
 - `HA_CONFIG_ROOT`: pasta persistente `config/` daquele ambiente;
 - `IMAGE_TAG`: tag opcional da imagem.
 
-Exemplo de caminho persistente de produção: `/srv/vps/projects/volumes/home-assistant-cxs/config`.
+Exemplo de caminho persistente de produção: `/srv/vps/projects/volumes/home-assistant/cxs/prod/config`.
 
 ## Persistência e backups
 
 Cada ambiente possui seu próprio volume:
 
-- `/srv/vps/projects/volumes/home-assistant-cxs`
-- `/srv/vps/projects/volumes/home-assistant-cxs-dev`
-- `/srv/vps/projects/volumes/home-assistant-fln`
-- `/srv/vps/projects/volumes/home-assistant-fln-dev`
+- `/srv/vps/projects/volumes/home-assistant/cxs/prod`
+- `/srv/vps/projects/volumes/home-assistant/cxs/dev`
+- `/srv/vps/projects/volumes/home-assistant/fln/prod`
+- `/srv/vps/projects/volumes/home-assistant/fln/dev`
 
 Dentro de cada volume:
 
@@ -96,7 +96,7 @@ O pipeline possui as mesmas etapas em todas as branches implantáveis:
 4. `Container`
 5. `Deploy`
 
-O Jenkins copia o checkout para `/srv/vps/projects/home-assistant-<site>[-dev]`, liga o `.env` externo, valida o caminho persistente, constrói a imagem, recria o container e espera o healthcheck. A pasta `config/` não é removida durante o deploy.
+O Jenkins copia o checkout para `/srv/vps/projects/home-assistant/<site>/<prod|dev>`, liga o `.env` externo, valida o caminho persistente, constrói a imagem, recria o container e espera o healthcheck. A pasta `config/` não é removida durante o deploy.
 
 ## Validação local
 
