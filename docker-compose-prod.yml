@@ -14,7 +14,7 @@ x-labels: &default-labels
 
 services:
   backend:
-    image: home-assistant/backend:${IMAGE_TAG:-local}
+    image: home-assistant/backend:${HA_SITE}-${IMAGE_TAG:-local}
     labels: *default-labels
     build:
       context: .
@@ -28,7 +28,7 @@ services:
         source: ${HA_CONFIG_ROOT:?Defina HA_CONFIG_ROOT}
         target: /config
       - type: bind
-        source: /srv/vps/projects/volumes/home-assistant-${HA_SITE}/restore
+        source: /srv/vps/projects/volumes/home-assistant/${HA_SITE}/prod/restore
         target: /restore
         read_only: true
         bind:
