@@ -25,7 +25,7 @@ A branch `main` mantém a fonte comum alinhada, mas não faz deploy pelo Jenkins
 Os arquivos reais ficam fora do Git, isolados por site e ambiente:
 
 ```text
-/srv/vps/projects/envs/home-assistant/
+/srv/vps/envs/projects/home-assistant/
 ├── cxs/
 │   ├── dev/home-assistant-cxs-dev.env
 │   ├── dev/secrets/
@@ -47,16 +47,16 @@ O Jenkins cria um link simbólico chamado `.env` no diretório de cada projeto e
 - `HA_CONFIG_ROOT`: pasta persistente `config/` daquele ambiente;
 - `IMAGE_TAG`: tag opcional da imagem.
 
-Exemplo de caminho persistente de produção: `/srv/vps/projects/volumes/home-assistant/cxs/prod/config`.
+Exemplo de caminho persistente de produção: `/srv/vps/volumes/projects/home-assistant/cxs/prod/config`.
 
 ## Persistência e backups
 
 Cada ambiente possui seu próprio volume:
 
-- `/srv/vps/projects/volumes/home-assistant/cxs/prod`
-- `/srv/vps/projects/volumes/home-assistant/cxs/dev`
-- `/srv/vps/projects/volumes/home-assistant/fln/prod`
-- `/srv/vps/projects/volumes/home-assistant/fln/dev`
+- `/srv/vps/volumes/projects/home-assistant/cxs/prod`
+- `/srv/vps/volumes/projects/home-assistant/cxs/dev`
+- `/srv/vps/volumes/projects/home-assistant/fln/prod`
+- `/srv/vps/volumes/projects/home-assistant/fln/dev`
 
 Dentro de cada volume:
 
